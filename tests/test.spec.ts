@@ -5,8 +5,7 @@ import { homePOM } from "../pages/homePOM.page";
 
 let lp : loginPom
 let hp : homePOM
-let acc: HomePage
-let cnx: LoginPage
+
 
 test.beforeEach("login valide",async({page})=>{
 
@@ -22,7 +21,7 @@ test("login valide",async({page})=>{
 
     await lp.seConnecter("membre1@adjuge.test","Password123!")
     await expect(page).toHaveURL("https://adjuge.thrundrz.fr")
-    await expect(await hp.LogoutClick()).toBeVisible()
+    await expect( hp.LogoutClick()).toBeVisible()
     
 })
 
@@ -30,12 +29,10 @@ test("login valide",async({page})=>{
 
 
 test(" login invalid", async ({ page }) => {
-    await acc.clickConnexion()
-    await cnx.saisirEmail("membrde@test.com")
-    await cnx.saisirMdp("Prd123!")
-    await cnx.clickSConncter()
+    await hp.loginClick()
+    await lp.seConnecter("cdhj@fd.com","invalidmdp")
 
-    await expect(cnx.getMsgError()).toBeVisible()
+    await expect(lp.getMsgError()).toBeVisible()
 
 
 
