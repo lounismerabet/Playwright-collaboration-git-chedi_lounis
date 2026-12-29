@@ -1,25 +1,38 @@
-import { test, expect } from "@playwright/test"
-import { LoginPage } from "../Pages/connexionPage"
-import { HomePage } from "../Pages/HomePage"
-let acc: HomePage
-let cnx: LoginPage
+import {test,expect} from "@playwright/test";
+import { loginPom } from "../pages/loginPom.page";
+import { homePOM } from "../pages/homePOM.page";
 
-test.beforeEach("setup init page", async ({ page }) => {
-    cnx = new LoginPage(page)
-    acc = new HomePage(page) // un insatnce  pour acceder a un element de page 
+
+let lp : loginPom
+let hp : homePOM
+
+
+test.beforeEach("login valide",async({page})=>{
+
+
     await page.goto("https://adjuge.thrundrz.fr/")
-
-
+    lp = new loginPom(page)
+    hp = new homePOM(page)
 
 })
+test("login valide",async({page})=>{
+    
+    await hp.loginClick()
 
-test(" login invalid", async ({ page }) => {
-    await acc.clickConnexion()
-    await cnx.saisirEmail("membrde@test.com")
-    await cnx.saisirMdp("Prd123!")
-    await cnx.clickSConncter()
+    await lp.seConnecter("membre1@adjuge.test","Password123!")
+    await expect(page).toHaveURL("https://adjuge.thrundrz.fr")
+    await expect( hp.LogoutClick()).toBeVisible()
+    
+})
 
-    await expect(cnx.getMsgError()).toBeVisible()
+//chedi
+
+
+test("login invalid", async ({ page }) => {
+    await hp.loginClick()
+    await lp.seConnecter("cdhj@fd.com","invalidmdp")
+
+    await expect(lp.getMsgError()).toBeVisible()
 
 
 
