@@ -5,6 +5,8 @@ import { homePOM } from "../pages/homePOM.page";
 
 let lp : loginPom
 let hp : homePOM
+let acc: HomePage
+let cnx: LoginPage
 
 test.beforeEach("login valide",async({page})=>{
 
@@ -24,3 +26,17 @@ test("login valide",async({page})=>{
     
 })
 
+
+
+
+test(" login invalid", async ({ page }) => {
+    await acc.clickConnexion()
+    await cnx.saisirEmail("membrde@test.com")
+    await cnx.saisirMdp("Prd123!")
+    await cnx.clickSConncter()
+
+    await expect(cnx.getMsgError()).toBeVisible()
+
+
+
+})
