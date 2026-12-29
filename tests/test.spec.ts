@@ -1,17 +1,33 @@
-import { test, expect } from "@playwright/test"
-import { LoginPage } from "../Pages/connexionPage"
-import { HomePage } from "../Pages/HomePage"
+import {test,expect} from "@playwright/test";
+import { loginPom } from "../pages/loginPom.page";
+import { homePOM } from "../pages/homePOM.page";
+
+
+let lp : loginPom
+let hp : homePOM
 let acc: HomePage
 let cnx: LoginPage
 
-test.beforeEach("setup init page", async ({ page }) => {
-    cnx = new LoginPage(page)
-    acc = new HomePage(page) // un insatnce  pour acceder a un element de page 
+test.beforeEach("login valide",async({page})=>{
+
+
     await page.goto("https://adjuge.thrundrz.fr/")
-
-
+    lp = new loginPom(page)
+    hp = new homePOM(page)
 
 })
+test("login valide",async({page})=>{
+    
+    await hp.loginClick()
+
+    await lp.seConnecter("membre1@adjuge.test","Password123!")
+    await expect(page).toHaveURL("https://adjuge.thrundrz.fr")
+    await expect(await hp.LogoutClick()).toBeVisible()
+    
+})
+
+
+
 
 test(" login invalid", async ({ page }) => {
     await acc.clickConnexion()
