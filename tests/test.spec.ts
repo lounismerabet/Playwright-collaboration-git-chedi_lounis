@@ -25,10 +25,11 @@ test("login valide",async({page})=>{
     
 })
 
+//chedi
+/// lounis
 
 
-
-test(" login invalid", async ({ page }) => {
+test("login invalid", async ({ page }) => {
     await hp.loginClick()
     await lp.seConnecter("cdhj@fd.com","invalidmdp")
 
