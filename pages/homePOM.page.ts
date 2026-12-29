@@ -14,6 +14,7 @@ export class homePOM {
         logoutBtn : () => this.page.locator('#bouton-deconnexion'),
 
         loginBtn : () => this.page.getByTestId('lien-connexion'),
+
         
 
     }

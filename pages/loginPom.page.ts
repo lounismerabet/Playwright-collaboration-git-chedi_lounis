@@ -14,6 +14,8 @@ export class loginPom {
         email : () => this.page.getByTestId('champ-email'),
         password : () => this.page.getByTestId('champ-password'),
         seConnecterBtn : () => this.page.getByTestId('bouton-connexion'),
+         msgerr: () => this.page.getByTestId('message-erreur-texte')
+
         
 
     }
@@ -37,6 +39,11 @@ export class loginPom {
         await this.remplirPassword(pwd)
         await this.clickLogin()
     }
+
+       getMsgError() {
+      return this.element.msgerr()
+   }
+
 
    
 
